@@ -33,7 +33,19 @@ const TaskItem = ({ task, onToggle, onDelete, onPress }: { task: Task; onToggle:
     marginRight: 12,
   }} />
 
-  {/* rest of your card UI */}
+  {<Text style={{
+  color: '#fff',
+  fontWeight: 'bold',
+  opacity: task.completed ? 0.5 : 1,
+  textDecorationLine: task.completed ? 'line-through' : 'none',
+}}>
+  {task.title}
+</Text>
+
+{task.completed && (
+  <Ionicons name="checkmark-circle" size={24} color="#4dff88" />
+)}
+}
 
     </TouchableOpacity>
   );
